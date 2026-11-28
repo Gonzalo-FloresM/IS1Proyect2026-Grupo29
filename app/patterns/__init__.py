@@ -1,0 +1,1 @@
+# Paquete de patrones de diseño (Strategy y Abstract Factory / Factory Method)
