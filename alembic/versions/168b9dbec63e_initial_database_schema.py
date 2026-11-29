@@ -7,9 +7,9 @@ Create Date: 2026-11-26 01:35:56.408279
 """
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '168b9dbec63e'
@@ -60,7 +60,8 @@ def upgrade() -> None:
     sa.Column('id', sa.Integer(), nullable=False),
     sa.Column('titulo', sa.String(length=255), nullable=False),
     sa.Column('texto', sa.String(), nullable=False),
-    sa.Column('fecha', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('fecha', sa.DateTime(timezone=True),
+              server_default=sa.func.now(), nullable=False),
     sa.Column('categoria_id', sa.Integer(), nullable=False),
     sa.Column('usuario_id', sa.Integer(), nullable=False),
     sa.ForeignKeyConstraint(['categoria_id'], ['categorias.id'], ),
@@ -100,7 +101,8 @@ def upgrade() -> None:
     sa.Column('usuario_id', sa.Integer(), nullable=False),
     sa.Column('respuesta_id', sa.Integer(), nullable=False),
     sa.Column('valor', sa.SmallInteger(), nullable=False),
-    sa.Column('fecha', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
+    sa.Column('fecha', sa.DateTime(timezone=True),
+              server_default=sa.func.now(), nullable=False),
     sa.CheckConstraint('valor IN (-1, 1)', name='ck_voto_valor'),
     sa.ForeignKeyConstraint(['respuesta_id'], ['respuestas.id'], ),
     sa.ForeignKeyConstraint(['usuario_id'], ['usuarios.id'], ),

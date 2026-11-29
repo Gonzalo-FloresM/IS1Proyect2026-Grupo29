@@ -1,7 +1,16 @@
-from sqlalchemy import ForeignKey, Integer, String, DateTime, func
-from sqlalchemy.orm import Mapped, mapped_column, relationship
 from datetime import datetime
+from typing import TYPE_CHECKING
+
+from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from is1proyect2026_grupo29.database.base import Base
+
+if TYPE_CHECKING:
+    from is1proyect2026_grupo29.models.autor import User
+    from is1proyect2026_grupo29.models.categoria import Categoria
+    from is1proyect2026_grupo29.models.respuesta import Respuesta
+    from is1proyect2026_grupo29.models.tag import Tag
 
 
 class Pregunta(Base):

@@ -1,8 +1,21 @@
-from datetime import datetime, timezone
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, SmallInteger, UniqueConstraint, func
+from datetime import datetime
+from typing import TYPE_CHECKING
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    SmallInteger,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from is1proyect2026_grupo29.database.base import Base
+
+if TYPE_CHECKING:
+    from is1proyect2026_grupo29.models.autor import User
+    from is1proyect2026_grupo29.models.respuesta import Respuesta
 
 
 class Voto(Base):

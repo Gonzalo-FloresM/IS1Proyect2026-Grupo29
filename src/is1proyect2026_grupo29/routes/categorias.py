@@ -1,8 +1,8 @@
 from flask import Blueprint, jsonify, request
+from sqlalchemy.exc import IntegrityError
 
 from is1proyect2026_grupo29.database import get_db_session
 from is1proyect2026_grupo29.models import Categoria
-
 
 categorias_bp = Blueprint(
     "categorias",
@@ -133,6 +133,13 @@ def eliminar_categoria(categoria_id):
         return jsonify({
             "mensaje": "Categoria eliminada correctamente"
         }), 200
+
+    except IntegrityError:
+        session.rollback()
+
+        return jsonify({
+            "error": "No se pudo eliminar la categoria. Tiene preguntas asociadas."
+        }), 409
 
     except Exception:
         session.rollback()

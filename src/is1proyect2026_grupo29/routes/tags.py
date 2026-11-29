@@ -1,8 +1,8 @@
 from flask import Blueprint, jsonify, request
+from sqlalchemy.exc import IntegrityError
 
 from is1proyect2026_grupo29.database import get_db_session
 from is1proyect2026_grupo29.models import Tag
-
 
 tags_bp = Blueprint(
     "tags",
@@ -81,6 +81,10 @@ def crear_tag():
             "descripcion": tag.descripcion,
         }), 201
 
+    except IntegrityError:
+        session.rollback()
+        return jsonify({"error": "Ya existe un tag con esa descripcion"}), 409
+
     except Exception:
         session.rollback()
         return jsonify({"error": "No se pudo crear el tag"}), 500
@@ -128,6 +132,10 @@ def actualizar_tag(tag_id):
             "id": tag.id,
             "descripcion": tag.descripcion,
         }), 200
+
+    except IntegrityError:
+        session.rollback()
+        return jsonify({"error": "Ya existe otro tag con esa descripcion"}), 409
 
     except Exception:
         session.rollback()

@@ -1,8 +1,12 @@
-from sqlalchemy import String, Column, ForeignKey, Table
+from typing import TYPE_CHECKING
+
+from sqlalchemy import Column, ForeignKey, String, Table
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from is1proyect2026_grupo29.database.base import Base
 
+if TYPE_CHECKING:
+    from is1proyect2026_grupo29.models.pregunta import Pregunta
 
 pregunta_tag = Table(
     "pregunta_tag",

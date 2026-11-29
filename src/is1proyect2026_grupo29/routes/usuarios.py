@@ -1,10 +1,9 @@
 from flask import Blueprint, jsonify, request
-from werkzeug.security import generate_password_hash
 from sqlalchemy.exc import IntegrityError
+from werkzeug.security import generate_password_hash
 
 from is1proyect2026_grupo29.database import get_db_session
-from is1proyect2026_grupo29.models import User, Admin, Pregunta, Voto, Respuesta
-
+from is1proyect2026_grupo29.models import Admin, Pregunta, Respuesta, User, Voto
 
 usuarios_bp = Blueprint(
     "usuarios",
@@ -230,7 +229,10 @@ def eliminar_usuario(usuario_id):
 
     if tiene_preguntas or tiene_votos or tiene_respuestas:
         return jsonify({
-            "error": "No se puede eliminar el usuario porque tiene preguntas, votos o respuestas asociadas"
+            "error": (
+                "No se puede eliminar el usuario porque tiene "
+                "preguntas, votos o respuestas asociadas"
+            )
         }), 409
 
     try:
