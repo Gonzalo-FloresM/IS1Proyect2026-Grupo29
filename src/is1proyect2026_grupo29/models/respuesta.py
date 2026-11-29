@@ -1,7 +1,14 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import Boolean, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from is1proyect2026_grupo29.database.base import Base
+
+if TYPE_CHECKING:
+    from is1proyect2026_grupo29.models.autor import Autor
+    from is1proyect2026_grupo29.models.pregunta import Pregunta
+    from is1proyect2026_grupo29.models.voto import Voto
 
 
 class Respuesta(Base):
@@ -22,11 +29,14 @@ class Respuesta(Base):
         default=False,
     )
 
-    """Calcula la puntuación sumando los votos recibidos."""
+    def calcular_puntuacion(self) -> int:
+        """Calcula la puntuación sumando los votos recibidos."""
+        return sum(voto.valor for voto in self.votos)
+
     @property
     def puntuacion(self) -> int:
-        return sum(voto.valor for voto in self.votos)
-    
+        return self.calcular_puntuacion()
+
     tipo: Mapped[str] = mapped_column(String(30))
 
     pregunta_id: Mapped[int] = mapped_column(
@@ -55,6 +65,15 @@ class Respuesta(Base):
         "polymorphic_on": tipo,
         "polymorphic_abstract": True,
     }
+
+    @classmethod
+    def crear(
+        cls,
+        texto: str,
+        pregunta: "Pregunta",
+        autor: "Autor",
+    ) -> "Respuesta":
+        return autor.crear_respuesta(texto=texto, pregunta=pregunta)
 
 
 class UserResponse(Respuesta):

@@ -1,8 +1,7 @@
 from flask import Blueprint, jsonify, request
 
 from is1proyect2026_grupo29.database import get_db_session
-from is1proyect2026_grupo29.models import Pregunta, Categoria, User, Tag
-
+from is1proyect2026_grupo29.models import Categoria, Pregunta, Tag, User
 
 preguntas_bp = Blueprint(
     "preguntas",
@@ -86,11 +85,10 @@ def crear_pregunta():
     if usuario is None:
         return jsonify({"error": "El usuario no existe"}), 404
 
-    pregunta = Pregunta(
+    pregunta = usuario.generar_pregunta(
         titulo=titulo.strip(),
         texto=texto.strip(),
         categoria=categoria,
-        usuario=usuario,
     )
 
     try:
@@ -197,7 +195,10 @@ def eliminar_pregunta(pregunta_id):
     except Exception:
         session.rollback()
         return jsonify({
-            "error": "No se pudo eliminar la pregunta. Puede tener respuestas asociadas."
+            "error": (
+                "No se pudo eliminar la pregunta. "
+                "Puede tener respuestas asociadas."
+            )
         }), 409
 
 

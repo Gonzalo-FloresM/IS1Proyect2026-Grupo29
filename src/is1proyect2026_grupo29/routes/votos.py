@@ -1,8 +1,8 @@
 from flask import Blueprint, jsonify, request
+from sqlalchemy.exc import IntegrityError
 
 from is1proyect2026_grupo29.database import get_db_session
-from is1proyect2026_grupo29.models import Voto, User, Respuesta
-
+from is1proyect2026_grupo29.models import Respuesta, User, Voto
 
 votos_bp = Blueprint(
     "votos",
@@ -106,11 +106,7 @@ def crear_voto():
             "error": "El usuario ya voto esta respuesta"
         }), 409
 
-    voto = Voto(
-        usuario_id=usuario_id,
-        respuesta_id=respuesta_id,
-        valor=valor,
-    )
+    voto = usuario.votar(respuesta, valor)
 
     try:
         session.add(voto)
@@ -124,6 +120,12 @@ def crear_voto():
             "valor": voto.valor,
             "fecha": voto.fecha.isoformat(),
         }), 201
+
+    except IntegrityError:
+        session.rollback()
+        return jsonify({
+            "error": "El usuario ya voto esta respuesta"
+        }), 409
 
     except Exception:
         session.rollback()

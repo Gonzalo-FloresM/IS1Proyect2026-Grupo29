@@ -1,8 +1,7 @@
 from flask import Blueprint, jsonify, request
 
 from is1proyect2026_grupo29.database import get_db_session
-from is1proyect2026_grupo29.models import Respuesta, UserResponse, AgenteIAResponse, Pregunta, User, AgenteIA
-
+from is1proyect2026_grupo29.models import Autor, Pregunta, Respuesta
 
 respuestas_bp = Blueprint(
     "respuestas",
@@ -99,22 +98,17 @@ def crear_respuesta():
             "error": "Pregunta no encontrada"
         }), 404
 
-    if tipo == "usuario":
-        autor = session.get(User, autor_id)
-        clase_respuesta = UserResponse
-    else:
-        autor = session.get(AgenteIA, autor_id)
-        clase_respuesta = AgenteIAResponse
+    autor = session.get(Autor, autor_id)
 
-    if autor is None:
+    if autor is None or tipo != autor.tipo_respuesta:
         return jsonify({
             "error": "Autor no encontrado o incompatible con el tipo indicado"
         }), 404
 
-    respuesta = clase_respuesta(
+    respuesta = Respuesta.crear(
         texto=texto.strip(),
-        pregunta_id=pregunta_id,
-        autor_id=autor_id,
+        pregunta=pregunta,
+        autor=autor,
     )
 
     try:
