@@ -1,1 +1,0 @@
-# Paquete de pruebas unitarias para el sistema Q&A y patrones de diseño
