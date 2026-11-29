@@ -1,5 +1,4 @@
-from flask import g
-from .connection import SessionFactory
+from flask import current_app, g
 
 
 def get_db_session():
@@ -8,6 +7,7 @@ def get_db_session():
     a la petición actual de Flask.
     """
     if "db_session" not in g:
-        g.db_session = SessionFactory()
+        session_factory = current_app.extensions["database_session_factory"]
+        g.db_session = session_factory()
 
     return g.db_session
