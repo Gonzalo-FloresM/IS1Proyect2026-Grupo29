@@ -58,6 +58,10 @@ La misma verificación corre en GitHub Actions (`.github/workflows/ci.yml`).
 
 Recursos REST bajo `/categorias`, `/tags`, `/usuarios`, `/preguntas`, `/respuestas` y `/votos`, con operaciones GET/POST/PUT/DELETE. Las preguntas también exponen `/preguntas/<id>/tags` para asociar y desasociar tags.
 
+## Interfaz web
+
+`GET /users/` muestra el listado de usuarios renderizado con Jinja2, usando `templates/base.html`, `templates/users/index.html` y `static/css/app.css`. La API JSON sigue disponible en `/usuarios/`.
+
 ## Patrones de diseño
 
 - **Strategy**: `IAStrategy` define `generar_respuesta(pregunta)` y las implementaciones `OpenAIStrategy`, `GeminiStrategy` y `LocalModelStrategy` son intercambiables. `AgenteIA` delega en la estrategia configurada (`set_strategy`, `obtener_strategy`, `generar_respuesta`) sin conocer al proveedor. `crear_strategy(nombre)` construye la implementación correspondiente.

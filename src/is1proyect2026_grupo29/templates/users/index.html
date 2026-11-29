@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Usuarios{% endblock %}
+
+{% block content %}
+<h1>Usuarios</h1>
+
+<ul>
+  {% for usuario in usuarios %}
+  <li>{{ usuario.correo_electronico }}</li>
+  {% else %}
+  <li>No hay usuarios cargados.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
