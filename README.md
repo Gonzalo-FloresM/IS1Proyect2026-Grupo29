@@ -60,7 +60,9 @@ Recursos REST bajo `/categorias`, `/tags`, `/usuarios`, `/preguntas`, `/respuest
 
 ## Interfaz web
 
-`GET /users/` muestra el listado de usuarios renderizado con Jinja2, usando `templates/base.html`, `templates/users/index.html` y `static/css/app.css`. La API JSON sigue disponible en `/usuarios/`.
+La interfase HTML usa Jinja2 y `static/css/app.css`. Registrate con `GET /registro` o ingresá con `GET /login` (usuario creado por la API o por el registro, con su contraseña). En `/web/preguntas/` cada título abre `/web/preguntas/<id>`: ese template muestra el autor, los tags y todas las respuestas, permite responder y votar con Sí/No (el voto se puede cambiar); las respuestas no se editan. Solo el autor de la pregunta puede editarla y aceptar/desaceptar respuestas; solo los administradores ven las opciones de eliminar. Al seleccionar una categoría o un tag se abre `/web/preguntas/por-categoria/<id>` o `/web/preguntas/por-tag/<id>` con las preguntas relacionadas. El alta de preguntas elige uno o varios tags existentes y el autor siempre es quien las formuló. No hay template de usuarios; la API REST sigue en `/usuarios/<id>` (alta en `POST /usuarios/`).
+
+Para crear un administrador, primero registrá el usuario y después ejecutá `uv run flask --app is1proyect2026_grupo29 crear-admin admin@ejemplo.com`. Solo ese rol ve el link "Administración" y puede usar `/admin/tags/` y `/admin/categorias/`; un usuario común recibe 403.
 
 ## Patrones de diseño
 
