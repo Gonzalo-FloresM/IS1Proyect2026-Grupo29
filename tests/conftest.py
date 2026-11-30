@@ -102,3 +102,16 @@ def crear_agente(app):
             return agente.id
 
     return _crear
+
+
+@pytest.fixture
+def crear_admin(app, crear_usuario):
+    def _crear(correo="admin@example.com"):
+        crear_usuario(correo)
+        resultado = app.test_cli_runner().invoke(
+            args=["crear-admin", correo]
+        )
+        assert resultado.exit_code == 0, resultado.output
+        return correo
+
+    return _crear
