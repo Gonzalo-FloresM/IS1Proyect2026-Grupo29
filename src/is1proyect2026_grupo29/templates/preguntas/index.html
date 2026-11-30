@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Preguntas{% endblock %}
+
+{% block content %}
+<h1>Preguntas</h1>
+
+<p><a href="{{ url_for('web_preguntas.nueva') }}">Nueva pregunta</a></p>
+
+<ul class="lista">
+  {% for pregunta in preguntas %}
+  <li>
+    <strong><a href="{{ url_for('web_preguntas.detalle', pregunta_id=pregunta.id) }}">{{ pregunta.titulo }}</a></strong>
+    <p>{{ pregunta.texto }}</p>
+    <small>{{ pregunta.categoria.descripcion }} · {{ pregunta.usuario.correo_electronico }}</small>
+
+    {% if es_admin %}
+    <form method="post" action="{{ url_for('web_preguntas.eliminar', pregunta_id=pregunta.id) }}">
+      <button type="submit">Eliminar</button>
+    </form>
+    {% endif %}
+  </li>
+  {% else %}
+  <li>No hay preguntas cargadas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

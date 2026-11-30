@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Administrar tags{% endblock %}
+
+{% block content %}
+<h1>Administrar tags</h1>
+
+<p><a href="{{ url_for('admin.tag_nueva') }}">Nuevo tag</a></p>
+
+<ul class="lista">
+  {% for tag in tags %}
+  <li>
+    <strong><a href="{{ url_for('web_preguntas.por_tag', tag_id=tag.id) }}">{{ tag.descripcion }}</a></strong>
+    <a href="{{ url_for('admin.tag_editar', tag_id=tag.id) }}">Editar</a>
+    <form method="post" action="{{ url_for('admin.tag_eliminar', tag_id=tag.id) }}" style="display: inline;">
+      <button type="submit">Eliminar</button>
+    </form>
+  </li>
+  {% else %}
+  <li>No hay tags cargados.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

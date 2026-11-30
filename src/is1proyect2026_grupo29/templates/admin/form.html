@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<h1>{{ titulo }}</h1>
+
+<form method="post" action="{{ action }}">
+  <label>
+    Descripción
+    <input name="descripcion" value="{{ valor }}" required>
+  </label>
+
+  <button type="submit">Guardar</button>
+</form>
+{% endblock %}

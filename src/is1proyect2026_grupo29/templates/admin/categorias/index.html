@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Administrar categorías{% endblock %}
+
+{% block content %}
+<h1>Administrar categorías</h1>
+
+<p><a href="{{ url_for('admin.categoria_nueva') }}">Nueva categoria</a></p>
+
+<ul class="lista">
+  {% for categoria in categorias %}
+  <li>
+    <strong><a href="{{ url_for('web_preguntas.por_categoria', categoria_id=categoria.id) }}">{{ categoria.descripcion }}</a></strong>
+    <a href="{{ url_for('admin.categoria_editar', categoria_id=categoria.id) }}">Editar</a>
+    <form method="post" action="{{ url_for('admin.categoria_eliminar', categoria_id=categoria.id) }}" style="display: inline;">
+      <button type="submit">Eliminar</button>
+    </form>
+  </li>
+  {% else %}
+  <li>No hay categorias cargadas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -9,11 +9,30 @@
 <body>
   <header>
     <nav>
-      <a href="{{ url_for('web.index') }}">Usuarios</a>
+      <a href="{{ url_for('web_preguntas.index') }}">Preguntas</a>
+      {% if session.get('usuario_id') %}
+      {% if es_admin %}
+      <a href="{{ url_for('admin.index') }}">Administración</a>
+      {% endif %}
+      <a href="{{ url_for('auth.logout') }}">Salir</a>
+      {% else %}
+      <a href="{{ url_for('auth.login') }}">Ingresar</a>
+      <a href="{{ url_for('auth.registro') }}">Registrarse</a>
+      {% endif %}
     </nav>
   </header>
 
   <main>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class="mensajes">
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
     {% block content %}{% endblock %}
   </main>
 </body>

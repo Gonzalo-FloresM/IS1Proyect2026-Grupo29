@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Ingresar{% endblock %}
+
+{% block content %}
+<h1>Ingresar</h1>
+
+<form method="post">
+  <label>
+    Correo electrónico
+    <input type="email" name="correo" required>
+  </label>
+
+  <label>
+    Contraseña
+    <input type="password" name="contrasena" required>
+  </label>
+
+  <button type="submit">Ingresar</button>
+</form>
+{% endblock %}

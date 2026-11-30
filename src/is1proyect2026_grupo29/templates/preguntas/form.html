@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{% if pregunta %}Editar pregunta{% else %}Nueva pregunta{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if pregunta %}Editar pregunta{% else %}Nueva pregunta{% endif %}</h1>
+
+<form method="post">
+  <label>
+    Título
+    <input name="titulo" value="{{ pregunta.titulo if pregunta else '' }}" required>
+  </label>
+
+  <label>
+    Texto
+    <textarea name="texto" required>{{ pregunta.texto if pregunta else '' }}</textarea>
+  </label>
+
+  <label>
+    Categoría
+    <select name="categoria_id" required>
+      {% for categoria in categorias %}
+      <option value="{{ categoria.id }}" {% if pregunta and pregunta.categoria_id == categoria.id %}selected{% endif %}>{{ categoria.descripcion }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Tags existentes
+    <select name="tag_ids" multiple>
+      {% for tag in tags %}
+      <option value="{{ tag.id }}" {% if pregunta and tag in pregunta.tags %}selected{% endif %}>{{ tag.descripcion }}</option>
+      {% endfor %}
+    </select>
+    <small>Seleccioná uno o varios con Ctrl/⌘.</small>
+  </label>
+
+  <button type="submit">Guardar</button>
+</form>
+{% endblock %}

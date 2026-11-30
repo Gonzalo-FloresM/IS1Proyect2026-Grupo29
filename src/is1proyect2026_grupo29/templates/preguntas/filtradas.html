@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<h1>{{ titulo }}</h1>
+
+<ul class="lista">
+  {% for pregunta in preguntas %}
+  <li>
+    <strong><a href="{{ url_for('web_preguntas.detalle', pregunta_id=pregunta.id) }}">{{ pregunta.titulo }}</a></strong>
+    <p>{{ pregunta.texto }}</p>
+    <small>{{ pregunta.categoria.descripcion }} · {{ pregunta.usuario.correo_electronico }}</small>
+  </li>
+  {% else %}
+  <li>No hay preguntas relacionadas.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

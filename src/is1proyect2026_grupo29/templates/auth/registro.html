@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block content %}
+<h1>Registrarse</h1>
+
+<form method="post">
+  <label>
+    Correo electrónico
+    <input type="email" name="correo" required>
+  </label>
+
+  <label>
+    Contraseña (mínimo 8 caracteres)
+    <input type="password" name="contrasena" minlength="8" required>
+  </label>
+
+  <button type="submit">Crear cuenta</button>
+</form>
+
+<p>¿Ya tenés cuenta? <a href="{{ url_for('auth.login') }}">Ingresá</a></p>
+{% endblock %}

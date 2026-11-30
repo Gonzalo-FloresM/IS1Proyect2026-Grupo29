@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Administración{% endblock %}
+
+{% block content %}
+<h1>Administración</h1>
+
+<ul>
+  <li><a href="{{ url_for('admin.tags') }}">ABM de tags</a></li>
+  <li><a href="{{ url_for('admin.categorias') }}">ABM de categorías</a></li>
+</ul>
+{% endblock %}

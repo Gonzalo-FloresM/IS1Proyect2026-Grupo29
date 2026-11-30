@@ -6,3 +6,19 @@ body {
 nav a {
   margin-right: 1rem;
 }
+
+label {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.lista li {
+  margin-bottom: 1.5rem;
+}
